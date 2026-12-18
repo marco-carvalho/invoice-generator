@@ -30,7 +30,7 @@ export function ItemFields({ item, label, currency, onChange, onRemove }: ItemFi
         <NumberField label="Unit price" value={item.unitPrice} onChange={(unitPrice) => onChange({ ...item, unitPrice })} />
         <p className="pb-1.5 text-right text-sm text-slate-700">
           <span className="sr-only">Amount </span>
-          <output>{formatMoney({ cents: lineCents(item), currency })}</output>
+          <span>{formatMoney({ cents: lineCents(item), currency })}</span>
         </p>
       </div>
       <div className="flex gap-2">
