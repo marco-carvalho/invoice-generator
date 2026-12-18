@@ -28,11 +28,11 @@ function ItemRow({ item, currency }: ItemRowProps) {
         <p>{item.description}</p>
         {item.details && <p className="text-slate-500">{item.details}</p>}
       </td>
-      <td className="py-2.5 text-right">{item.quantity}</td>
-      <td className="py-2.5 text-right whitespace-nowrap">
+      <td className="py-2.5 pl-4 text-right">{item.quantity}</td>
+      <td className="py-2.5 pl-4 text-right whitespace-nowrap">
         {formatAmount({ cents: toCents(item.unitPrice), currency })}
       </td>
-      <td className="py-2.5 text-right whitespace-nowrap">{formatAmount({ cents: lineCents(item), currency })}</td>
+      <td className="py-2.5 pl-4 text-right whitespace-nowrap">{formatAmount({ cents: lineCents(item), currency })}</td>
     </tr>
   )
 }
@@ -79,9 +79,9 @@ export function InvoicePreview({ draft }: { draft: Draft }) {
         <thead>
           <tr className="border-b-2 border-slate-900 text-[11px] uppercase tracking-wide">
             <th className="py-2 text-left">Description</th>
-            <th className="py-2 text-right">Qty</th>
-            <th className="py-2 text-right">Unit price</th>
-            <th className="py-2 text-right">Amount</th>
+            <th className="py-2 pl-4 text-right whitespace-nowrap">Qty</th>
+            <th className="py-2 pl-4 text-right whitespace-nowrap">Unit price</th>
+            <th className="py-2 pl-4 text-right whitespace-nowrap">Amount</th>
           </tr>
         </thead>
         <tbody>
@@ -91,10 +91,10 @@ export function InvoicePreview({ draft }: { draft: Draft }) {
         </tbody>
         <tfoot>
           <tr className="text-sm font-bold">
-            <td colSpan={3} className="pt-3.5 text-right">
+            <td colSpan={3} className="pt-3.5 pr-4 text-right">
               Total due
             </td>
-            <td className="pt-3.5 text-right whitespace-nowrap">
+            <td className="pt-3.5 pl-4 text-right whitespace-nowrap">
               {formatMoney({ cents: totalCents(draft.items), currency: draft.currency })}
             </td>
           </tr>
