@@ -1,3 +1,5 @@
+import { useId, type ReactNode } from 'react'
+
 const INPUT =
   'rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200'
 
@@ -37,52 +39,74 @@ function toAmount(text: string): number {
   return Number.isFinite(value) && value >= 0 ? value : 0
 }
 
+type LabeledProps = {
+  label: string
+  children: (id: string) => ReactNode
+}
+
+function Labeled({ label, children }: LabeledProps) {
+  const id = useId()
+  return (
+    <div className={LABEL}>
+      <label htmlFor={id} className={CAPTION}>
+        {label}
+      </label>
+      {children(id)}
+    </div>
+  )
+}
+
 export function TextField({ label, value, onChange, type = 'text' }: TextFieldProps) {
   return (
-    <label className={LABEL}>
-      <span className={CAPTION}>{label}</span>
-      <input className={INPUT} type={type} value={value} onChange={(event) => onChange(event.target.value)} />
-    </label>
+    <Labeled label={label}>
+      {(id) => (
+        <input id={id} className={INPUT} type={type} value={value} onChange={(event) => onChange(event.target.value)} />
+      )}
+    </Labeled>
   )
 }
 
 export function TextAreaField({ label, value, onChange, rows = 3 }: TextAreaFieldProps) {
   return (
-    <label className={LABEL}>
-      <span className={CAPTION}>{label}</span>
-      <textarea className={INPUT} rows={rows} value={value} onChange={(event) => onChange(event.target.value)} />
-    </label>
+    <Labeled label={label}>
+      {(id) => (
+        <textarea id={id} className={INPUT} rows={rows} value={value} onChange={(event) => onChange(event.target.value)} />
+      )}
+    </Labeled>
   )
 }
 
 export function NumberField({ label, value, onChange }: NumberFieldProps) {
   return (
-    <label className={LABEL}>
-      <span className={CAPTION}>{label}</span>
-      <input
-        className={INPUT}
-        type="number"
-        min={0}
-        step="any"
-        value={value}
-        onChange={(event) => onChange(toAmount(event.target.value))}
-      />
-    </label>
+    <Labeled label={label}>
+      {(id) => (
+        <input
+          id={id}
+          className={INPUT}
+          type="number"
+          min={0}
+          step="any"
+          value={value}
+          onChange={(event) => onChange(toAmount(event.target.value))}
+        />
+      )}
+    </Labeled>
   )
 }
 
 export function SelectField({ label, value, options, onChange }: SelectFieldProps) {
   return (
-    <label className={LABEL}>
-      <span className={CAPTION}>{label}</span>
-      <select className={INPUT} value={value} onChange={(event) => onChange(event.target.value)}>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </label>
+    <Labeled label={label}>
+      {(id) => (
+        <select id={id} className={INPUT} value={value} onChange={(event) => onChange(event.target.value)}>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      )}
+    </Labeled>
   )
 }
 
