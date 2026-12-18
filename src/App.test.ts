@@ -56,7 +56,7 @@ describe('drafts', () => {
     await userEvent.fill(field('From', 'Name'), 'Initech LTDA')
 
     await expect.element(preview().getByText('Initech LTDA')).toBeVisible()
-    expect(savedDraft().issuer.name).toBe('Initech LTDA')
+    await expect.poll(() => savedDraft().issuer.name).toBe('Initech LTDA')
   })
 
   test('keeps working when storage is blocked', async () => {
@@ -84,6 +84,15 @@ describe('invoice fields', () => {
     await expect.element(preview().getByText('2027-02-01')).toBeVisible()
     await expect.element(preview().getByText('EUR 7,274.19')).toBeVisible()
     expect(document.title).toBe('Invoice INV-42')
+  })
+
+  test('keeps the page when Enter is pressed in a field', async () => {
+    await openDraft(DRAFT)
+
+    await userEvent.type(field('Invoice', 'Invoice number'), '-B{Enter}')
+
+    await expect.element(field('Invoice', 'Invoice number')).toHaveValue('2026-007-B')
+    await expect.element(preview().getByText('2026-007-B')).toBeVisible()
   })
 
   test('shows the client details', async () => {
@@ -115,9 +124,11 @@ describe('items', () => {
   test('recalculates the line and the total', async () => {
     await openDraft(DRAFT)
 
+    await userEvent.fill(field('Item 2', 'Details'), 'Two installments')
     await userEvent.fill(field('Item 2', 'Quantity'), '2')
     await userEvent.fill(field('Item 2', 'Unit price'), '250.5')
 
+    await expect.element(preview().getByText('Two installments')).toBeVisible()
     await expect.element(group('Item 2').getByText('USD 501.00')).toBeVisible()
     await expect.element(preview().getByText('USD 7,275.19')).toBeVisible()
   })
@@ -128,7 +139,7 @@ describe('items', () => {
     await userEvent.fill(field('Item 2', 'Quantity'), '-3')
 
     await expect.element(preview().getByText('USD 6,774.19')).toBeVisible()
-    expect(savedDraft().items[1].quantity).toBe(0)
+    await expect.poll(() => savedDraft().items[1].quantity).toBe(0)
   })
 
   test('adds and removes items', async () => {
@@ -223,7 +234,7 @@ describe('toolbar', () => {
 
     await expect.element(status()).toHaveTextContent('Backup imported.')
     await expect.element(preview().getByText('Acme Consulting LTDA')).toBeVisible()
-    expect(savedDraft()).toEqual(DRAFT)
+    await expect.poll(savedDraft).toEqual(DRAFT)
   })
 
   test.each([
@@ -265,6 +276,6 @@ describe('toolbar', () => {
 
     await expect.element(status()).toHaveTextContent('Restored the sample invoice.')
     await expect.element(preview().getByText('Your Company Ltd')).toBeVisible()
-    expect(savedDraft().issuer.name).toBe('Your Company Ltd')
+    await expect.poll(() => savedDraft().issuer.name).toBe('Your Company Ltd')
   })
 })
