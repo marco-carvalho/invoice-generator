@@ -67,7 +67,7 @@ export default function App() {
         onReset={reset}
       />
       <main className="mx-auto grid max-w-[1400px] items-start gap-6 p-6 xl:grid-cols-[minmax(0,1fr)_auto] print:block print:p-0">
-        <form aria-label="Invoice details" className="flex flex-col gap-4 print:hidden" onSubmit={(event) => event.preventDefault()}>
+        <form aria-label="Invoice details" className="flex flex-col gap-4 print:hidden">
           <p className="text-sm text-slate-600">
             Everything you type stays in this browser. Nothing is sent to a server.
           </p>
